@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+
+  <!-- LINK 1: Bootstrap CSS (for styling) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Sidebar */
+    .sidebar {
+      width: 200px;
+      min-height: 100vh;
+      background-color: #1e293b;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #aaa;
+      padding: 12px 20px;
+      text-decoration: none;
+    }
+
+    .sidebar a:hover {
+      background-color: #334155;
+      color: white;
+    }
+
+    .sidebar .active {
+      color: #60a5fa;
+      background-color: #334155;
+    }
+
+    /* Stat cards */
+    .stat-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .stat-card h6 {
+      color: gray;
+      font-size: 13px;
+    }
+
+    .stat-card h2 {
+      font-size: 28px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body style="background-color: #f1f5f9;">
+
+  <!-- OUTER WRAPPER: sidebar + main side by side -->
+  <div style="display: flex;">
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar">
+
+      <!-- Logo / Brand -->
+      <div style="padding: 20px; color: white; font-size: 18px; font-weight: bold; border-bottom: 1px solid #334155;">
+        📊 AdminPro
+      </div>
+
+      <!-- Nav Links -->
+      <a href="#" class="active">🏠 Dashboard</a>
+      <a href="#">👨‍🎓 Students</a>
+      <a href="#">📚 Courses</a>
+      <a href="#">📝 Exams</a>
+      <a href="#">📦 Orders</a>
+      <a href="#">⚙️ Settings</a>
+
+    </div>
+    <!-- ===== END SIDEBAR ===== -->
+
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div style="flex: 1; padding: 30px;">
+
+      <!-- Top Heading -->
+      <h4>Good Morning, Admin 👋</h4>
+      <p style="color: gray;">Here's what's happening today</p>
+      <hr>
+
+      <!-- ===== STAT CARDS (4 in a row) ===== -->
+      <div class="row g-3 mb-4">
+
+        <!-- Card 1 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <h6>Total Students</h6>
+            <h2>3,842</h2>
+            <small style="color: green;">↑ 12% this month</small>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <h6>Active Courses</h6>
+            <h2>64</h2>
+            <small style="color: green;">↑ 4 new added</small>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <h6>Exams This Week</h6>
+            <h2>18</h2>
+            <small style="color: red;">↓ 3 postponed</small>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <h6>Orders Today</h6>
+            <h2>127</h2>
+            <small style="color: green;">↑ 8% vs yesterday</small>
+          </div>
+        </div>
+
+      </div>
+      <!-- ===== END STAT CARDS ===== -->
+
+
+      <!-- ===== BOTTOM: Table + Progress Bars ===== -->
+      <div class="row g-3">
+
+        <!-- Recent Orders Table -->
+        <div class="col-12 col-lg-7">
+          <div class="stat-card">
+            <h5 class="mb-3">Recent Orders</h5>
+            <table class="table table-bordered table-hover">
+              <thead class="table-dark">
+                <tr>
+                  <th>Order ID</th>
+                  <th>Student</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#1042</td>
+                  <td>Priya S.</td>
+                  <td>₹499</td>
+                  <td><span class="badge bg-success">Paid</span></td>
+                </tr>
+                <tr>
+                  <td>#1041</td>
+                  <td>Rahul M.</td>
+                  <td>₹999</td>
+                  <td><span class="badge bg-success">Paid</span></td>
+                </tr>
+                <tr>
+                  <td>#1040</td>
+                  <td>Sneha K.</td>
+                  <td>₹299</td>
+                  <td><span class="badge bg-warning text-dark">Pending</span></td>
+                </tr>
+                <tr>
+                  <td>#1039</td>
+                  <td>Amit P.</td>
+                  <td>₹1,499</td>
+                  <td><span class="badge bg-danger">Failed</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Course Enrollment Progress -->
+        <div class="col-12 col-lg-5">
+          <div class="stat-card">
+            <h5 class="mb-3">Course Enrollment</h5>
+
+            <p class="mb-1">Physics — 82%</p>
+            <div class="progress mb-3">
+              <div class="progress-bar bg-primary" style="width: 82%">82%</div>
+            </div>
+
+            <p class="mb-1">Mathematics — 75%</p>
+            <div class="progress mb-3">
+              <div class="progress-bar bg-success" style="width: 75%">75%</div>
+            </div>
+
+            <p class="mb-1">Chemistry — 60%</p>
+            <div class="progress mb-3">
+              <div class="progress-bar bg-warning" style="width: 60%">60%</div>
+            </div>
+
+            <p class="mb-1">English — 91%</p>
+            <div class="progress mb-3">
+              <div class="progress-bar bg-danger" style="width: 91%">91%</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+      <!-- ===== END BOTTOM SECTION ===== -->
+
+    </div>
+    <!-- ===== END MAIN CONTENT ===== -->
+
+  </div>
+
+  <!-- LINK 2: Bootstrap JS (for interactivity) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

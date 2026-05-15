@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+<body>
+    <h2>Registration Form</h2>
+
+    Name: <input type="text" id="name">
+    <br><br>
+    Email: <input type="email" id="email">
+    <br><br>
+    Phone: <input type="text" id="Phone">
+    <br><br>
+    <button onclick="registerUser()">Register</button>
+    <p id="msg"></p>
+
+    <h2>Registered Users</h2>
+    <table border="1" id="userTable">
+        <tr>
+            <th>No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+        </tr>
+    </table>
+
+    <script>
+
+        var users = JSON.parse(localStorage.getItem("users")) || [];
+
+        showUsers();
+
+        function registerUser() {
+            var name = document.getElementById("name").value;
+            var email = document.getElementById("email").value;
+            var phone = document.getElementById("phone").value;
+
+            if(name == "" || email == "" || phone == "" ){
+                document.getElementById("msg").innerHTML = "Please fill all fields";
+                return;
+            }
+
+            var userData = {name : name, email:email, phone:phone};
+
+            var xhr = new XMLHttpRequest();
+
+            xhr.open("POST", "/api/register", true);
+            xhr.setRequestHeader("Content-Type", "application/json");
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4) {
+                    users.push(userData);
+
+                    localStorage.setItem("users", JSON.stringify(users));
+
+                    showUsers();
+
+                    document.getElementById("msg").innerHTML = "User Registered!";
+
+                    document.getElementById("name").value = "";
+                    document.getElementById("email").value = "";
+                    document.getElementById("phone").value = "";
+                }
+            };
+
+            xhr.onerror = function(){
+                users.push(userData);
+                localStorage.setItem("users", JSON.stringify(users));
+                showUsers();
+                document.getElementById("msg").innerHTML = "Saved locally!";
+            };
+
+            xhr.send(JSON.stringify(userData));
+        }
+
+        function showUsers(){
+            var table = document.getElementById("userTable");
+
+            table.innerHTML = "<tr><th>No</th><th>Name</th><th>Email</th><th>Phone</th></tr>"
+
+            for (var i = 0; i < users.length; i++){
+                var row = "<tr>" +
+                    "<td>" + (i + 1) + "<td>" +
+                    "<td>" + users[i].name + "<td>" +
+                    "<td>" + users[i].email + "<td>" +
+                    "<td>" + users[i].phone + "<td>" +
+                    "<tr>";
+                    table.innerHTML += row;
+            }
+        }
+    </script>
+</body>
+</html>

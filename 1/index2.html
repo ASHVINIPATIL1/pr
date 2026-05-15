@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <div style="display:flex;">
+        <div class="sidebar">
+            <div style="padding: 20px; color: white; font-size: 18px; font-weight: bold; border-bottom: 1px solid #334155;">Admin</div>
+
+            <a href="#" action="active">Dashboard</a>
+            <a href="#">Students</a>
+            <a href="#">Courses</a>
+            <a href="#">Exams</a>
+            <a href="#">Orders</a>
+            <a href="#">Settings</a>
+        </div>
+        
+        <div style="flex: 1; padding:30px;">
+            <h4>Good Morning Admin</h4>
+            <p style="color:gray;">Here's what's happening today</p>
+            <!-- stst cards 4 -->
+            <div class="row g-3 mb-4">
+                <!-- 1 -->
+                 <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="stat-card">
+                        <h6>Total Students</h6>
+                        <h2>3,890</h2>
+                        <small style="color:green"> &uarr; 12% this month</small>
+                    </div>
+                 </div>
+                 <!-- 2 -->
+                  <div class="col-12 col-md-6 col-lg-3">
+                    <div class="stat-card">
+                        <h6>Active Courses</h6>
+                        <h2>64</h2>
+                        <small style="color:green"> &uarr; 4 new added</small>
+                    </div>
+                  </div>
+                  <!-- 3 -->
+                  <div class="col-12 col-md-6 col-lg-3">
+                    <div class="stat-card">
+                        <h6>Exams This Week</h6>
+                        <h2>18</h2>
+                        <small style="color:red"> &darr; 3 postponed</small>
+                    </div>
+                  </div>
+                  <!-- 4 -->
+                  <div class="col-12 col-md-6 col-lg-3">
+                    <div class="stat-card">
+                        <h6>Orders Today</h6>
+                        <h2>123</h2>
+                        <small style="color:green"> &uarr; 8% vs yesterday</small>
+                    </div>
+                  </div>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-12 col-lg-7">
+                    <div class="stat-card">
+                        <h5 class="mb-3">Recent Orders</h5>
+                        <table class="table table-bordered table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Order Id</th>
+                                    <th>Student</th>
+                                    <th>amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#1042</td>
+                                    <td>Priya S.</td>
+                                    <td>$499</td>
+                                    <td><span class="badge bg-success">Paid</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>#1043</td>
+                                    <td>Rahul S.</td>
+                                    <td>$599</td>
+                                    <td><span class="badge bg-success">Paid</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#1044</td>
+                                    <td>Priya J.</td>
+                                    <td>$490</td>
+                                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#1045</td>
+                                    <td>Ram D.</td>
+                                    <td>$1,499</td>
+                                    <td><span class="badge bg-danger">Failed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-5">
+                    <div class="stat-card">
+                        <h5 class="mb-3">Course Enrollment</h5>
+
+                        <p class="mb-1">Physics - 82%</p>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-primary" style="width:82%;">82%</div>
+                        </div>
+
+                        <p class="mb-1">Math - 75%</p>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-primary" style="width:75%;">75%</div>
+                        </div>
+                        <p class="mb-1">Chemistry - 60%</p>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-primary" style="width:60%;">60%</div>
+                        </div>
+                        <p class="mb-1">Biology - 91%</p>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-primary" style="width:91%;">91%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+
+</body>
+</html>

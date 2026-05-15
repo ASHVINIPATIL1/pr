@@ -1,0 +1,193 @@
+<!-- 
+<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+<script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Website</title>
+    <!-- jQuery Mobile CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-mobile/1.4.5/jquery.mobile.min.css" />
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+  <!-- jQuery Mobile JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-mobile/1.4.5/jquery.mobile.min.js"></script>
+</head>
+<body>
+    
+
+    <div data-role="page" id="home">
+        <h1>My App</h1>
+        <a href="#menu" data-role="bars" data-iconpos="notext" class="ui-btn-right">Menu</a>
+    </div>
+
+    <div data-role="content">
+        <h2>Welcome !</h2>
+        <p>This is a simple mobile website build using <strong>jQuery mobile</strong></p>
+
+        <div data-role="navbar">
+            <ul data-role="listview" data-inset="true">
+                <li><a href="#home" data-icon="home">Home</a></li>
+                <li ><a href="#profile" data-icon="user">Home</a></li>
+                <li ><a href="#gallery" data-icon="grid">Home</a></li>
+                <li ><a href="#contact" data-icon="mail">Home</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div data-role="page" id="profile">
+
+        <div data-role="header" data-theme="b">
+            <a href="#home" data-icon="arrow-1">Back</a>
+            <h1>Profile</h1>
+        </div>
+
+        <div data-role="content">
+            <div class="center">
+                <div class="profile-pc" style="line-height:80px;">:)</div>
+                <h2>Jhon Doe</h2>
+                <p>Web Dev | Mumbai, India</p>
+            </div>
+
+            <ul data-role="listview" data-inset="true">
+
+                <li><strong>Email: </strong>jhondoe@gmail.com</li>
+                <li><strong>Phone: </strong>+91 0987654321</li>
+                <li><strong>Education: </strong>B. E. Comp Sci</li>
+                <li><strong>Skill: </strong>HTML, CSS, JS</li>
+            </ul>
+
+            <a href="#contact" data-role="button" data-theme="b" style="margin-top:10px;">Contact Me</a>
+        </div>
+
+        <div data-role="footer" data-position="fixed" data-theme="b">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#home" data-icon="home">Home</a></li>
+                    <li><a href="#profile" data-icon="user" class="ui-btn-active">Home</a></li>
+                    <li><a href="#gallery" data-icon="grid">Gallery</a></li>
+                    <li><a href="#contact" data-icon="mail">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div data-role="page" id="gallery">
+
+        <div data-role="header" data-theme="b">
+            <a href="#home" data-icon="arrow-1">Back</a>
+            <h1>Gallery</h1>
+        </div>
+
+        <div data-role="content">
+            <h3>My Pholo  Gallery</h3>
+            <div class="gallery-grid">
+                <div style="background: red;">SUN</div>
+                <div style="background: rgb(67, 145, 229);">SKY</div>
+                <div style="background: rgb(10, 112, 41);">FOREST</div>
+                <div style="background: rgb(141, 217, 255);">SEA</div>
+                <div style="background: rgb(179, 169, 126);">BEEACH</div>
+                <div style="background: rgb(49, 84, 167);">WATER_FALL</div>
+            </div>
+
+            <div data-role="collapsible" data-collapsed="false" style="margin-top:15px;">
+                <h3>City Photos</h3>
+                <p>Beautiful city landscapes</p>
+            </div>
+            <div data-role="collapsible">
+                <h3>Nature Photos</h3>
+                <p>Beautiful nature landscapes</p>
+            </div>
+            <div data-role="collapsible">
+                <h3>Consert Photos</h3>
+                <p>Beautiful Consert Photos</p>
+            </div>
+        </div>
+
+        <div data-role="footer" data-position="fixed" data-theme="b">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#home" data-icon="home">Home</a></li>
+                    <li><a href="#profile" data-icon="user">Profile</a></li>
+                    <li><a href="#gallery" data-icon="grid" class="ui-btn-active">Gallery</a></li>
+                    <li><a href="#contact" data-icon="mail">Home</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div data-role="page" id="contact">
+        <h3>Send me a Message</h3>
+
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name" />
+        <label for="name">Your Email</label>
+        <input type="email" id="name" placeholder="Enter your email" />
+        <label for="name">Message</label>
+        <textarea type="text" id="name" placeholder="Write a Message here...." ></textarea>
+
+        <div id="result-box"></div>
+
+        <a href="#" data-role="button" data-theme="b" id="submit-btn" style="margin-top:10px">Send Message</a>
+    </div>
+
+    <div data-role="footer" data-position="fixed" data-theme="b">
+        <div data-role="navbar">
+            <ul>
+                <li><a href="#home" data-icon="home">Home</a></li>
+                <li><a href="#profile" data-icon="user" >Home</a></li>
+                <li><a href="#gallery" data-icon="grid">Gallery</a></li>
+                <li><a href="#contact" data-icon="mail" class="ui-btn-active">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div data-role="panel" id="menu" data-position="right" data-display="overlay">
+        <h3>Menu</h3>
+        <ul data-role="listview">
+            <li><a href="#home" data-panel="closed">Home</a></li>
+            <li><a href="#profile" data-panel="closed">Profile</a></li>
+            <li><a href="#gallery" data-panel="closed">Gallery</a></li>
+            <li><a href="#contact" data-panel="closed">Contact</a></li>
+        </ul>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+
+            $("#submit-btn").on("click", function () {
+                var name = $("#name").val().trim();
+                var email = $("#email").val().trim();
+                var message = $("#message").val().trim();
+
+                if(name == "" || email == "" || message == ""){
+                        $("#result-box")
+                        .css("border-color" , "black")
+                        .css("background", "lightblue")
+                        .html("Please fill in all fields")
+                        .show();
+                    return;
+                }
+
+                $("#result-box")
+                    .css("border-color", "black")
+                    .css("background", "lightblue")
+                    .html(
+                        "<strong> Message Sent! </strong> <br>" +
+                        "Name: " +name+ "<br>" +
+                        "Email: " +email+ "<br>"
+                    )
+                    .show();
+
+                $("#name").val("").trigger("change");
+                $("#email").val("").trigger("change");
+                $("#message").val("").trigger("change");
+            });
+        });
+    </script>
+
+</body>
+</html>

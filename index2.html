@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Mobile Website</title>
+
+  <!-- jQuery Mobile CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-mobile/1.4.5/jquery.mobile.min.css" />
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+  <!-- jQuery Mobile JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-mobile/1.4.5/jquery.mobile.min.js"></script>
+
+  <style>
+    .profile-pic {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #4a90d9;
+      color: white;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px auto 10px;
+      line-height: 80px;
+      text-align: center;
+    }
+    .center { text-align: center; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px;
+    }
+    .gallery-grid div {
+      height: 100px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+    }
+    #result-box {
+      background: #f0f8ff;
+      border-left: 4px solid #4a90d9;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 4px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: HOME ==================== -->
+<div data-role="page" id="home">
+
+  <div data-role="header" data-theme="b">
+    <h1>🏠 My App</h1>
+    <a href="#menu" data-icon="bars" data-iconpos="notext" class="ui-btn-right">Menu</a>
+  </div>
+
+  <div data-role="content">
+    <h2>Welcome! 👋</h2>
+    <p>This is a simple mobile website built using <strong>jQuery Mobile</strong>.</p>
+
+    <!-- Listview for navigation -->
+    <ul data-role="listview" data-inset="true">
+      <li data-icon="home"><a href="#home">Home</a></li>
+      <li data-icon="user"><a href="#profile">Profile</a></li>
+      <li data-icon="grid"><a href="#gallery">Gallery</a></li>
+      <li data-icon="mail"><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <div data-role="footer" data-position="fixed" data-theme="b">
+    <div data-role="navbar">
+      <ul>
+        <li><a href="#home" data-icon="home" class="ui-btn-active">Home</a></li>
+        <li><a href="#profile" data-icon="user">Profile</a></li>
+        <li><a href="#gallery" data-icon="grid">Gallery</a></li>
+        <li><a href="#contact" data-icon="mail">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== PAGE 2: PROFILE ==================== -->
+<div data-role="page" id="profile">
+
+  <div data-role="header" data-theme="b">
+    <a href="#home" data-icon="arrow-l">Back</a>
+    <h1>👤 Profile</h1>
+  </div>
+
+  <div data-role="content">
+    <div class="center">
+      <div class="profile-pic" style="line-height:80px;">😊</div>
+      <h2>John Doe</h2>
+      <p>Web Developer | Mumbai, India</p>
+    </div>
+
+    <ul data-role="listview" data-inset="true">
+      <li><strong>📧 Email:</strong> john@example.com</li>
+      <li><strong>📱 Phone:</strong> +91 9876543210</li>
+      <li><strong>🎓 Education:</strong> B.E. Computer Science</li>
+      <li><strong>💼 Skills:</strong> HTML, CSS, jQuery, Angular</li>
+    </ul>
+
+    <a href="#contact" data-role="button" data-theme="b" style="margin-top:10px;">✉️ Contact Me</a>
+  </div>
+
+  <div data-role="footer" data-position="fixed" data-theme="b">
+    <div data-role="navbar">
+      <ul>
+        <li><a href="#home" data-icon="home">Home</a></li>
+        <li><a href="#profile" data-icon="user" class="ui-btn-active">Profile</a></li>
+        <li><a href="#gallery" data-icon="grid">Gallery</a></li>
+        <li><a href="#contact" data-icon="mail">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== PAGE 3: GALLERY ==================== -->
+<div data-role="page" id="gallery">
+
+  <div data-role="header" data-theme="b">
+    <a href="#home" data-icon="arrow-l">Back</a>
+    <h1>🖼️ Gallery</h1>
+  </div>
+
+  <div data-role="content">
+    <h3>My Photo Gallery</h3>
+    <div class="gallery-grid">
+      <div style="background:#e74c3c;">🌅</div>
+      <div style="background:#3498db;">🌊</div>
+      <div style="background:#2ecc71;">🌿</div>
+      <div style="background:#f39c12;">🌻</div>
+      <div style="background:#9b59b6;">🌌</div>
+      <div style="background:#1abc9c;">🏔️</div>
+    </div>
+
+    <!-- Collapsible sections -->
+    <div data-role="collapsible" data-collapsed="false" style="margin-top:15px;">
+      <h3>🏙️ City Photos</h3>
+      <p>Beautiful city landscapes from around the world.</p>
+    </div>
+    <div data-role="collapsible">
+      <h3>🌿 Nature Photos</h3>
+      <p>Stunning nature and wildlife photography.</p>
+    </div>
+    <div data-role="collapsible">
+      <h3>🎉 Events</h3>
+      <p>Memorable moments from various events.</p>
+    </div>
+  </div>
+
+  <div data-role="footer" data-position="fixed" data-theme="b">
+    <div data-role="navbar">
+      <ul>
+        <li><a href="#home" data-icon="home">Home</a></li>
+        <li><a href="#profile" data-icon="user">Profile</a></li>
+        <li><a href="#gallery" data-icon="grid" class="ui-btn-active">Gallery</a></li>
+        <li><a href="#contact" data-icon="mail">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== PAGE 4: CONTACT ==================== -->
+<div data-role="page" id="contact">
+
+  <div data-role="header" data-theme="b">
+    <a href="#home" data-icon="arrow-l">Back</a>
+    <h1>✉️ Contact</h1>
+  </div>
+
+  <div data-role="content">
+    <h3>Send a Message</h3>
+
+    <label for="name">Your Name:</label>
+    <input type="text" id="name" placeholder="Enter your name" />
+
+    <label for="email">Your Email:</label>
+    <input type="email" id="email" placeholder="Enter your email" />
+
+    <label for="message">Message:</label>
+    <textarea id="message" placeholder="Write your message here..." rows="4"></textarea>
+
+    <!-- Slider -->
+    <label for="rating">Rate us (1–5):</label>
+    <input type="range" id="rating" min="1" max="5" value="3" />
+
+    <!-- Radio buttons -->
+    <fieldset data-role="controlgroup">
+      <legend>Query Type:</legend>
+      <input type="radio" name="type" id="general" value="general" checked />
+      <label for="general">General</label>
+      <input type="radio" name="type" id="support" value="support" />
+      <label for="support">Support</label>
+      <input type="radio" name="type" id="feedback" value="feedback" />
+      <label for="feedback">Feedback</label>
+    </fieldset>
+
+    <!-- Checkbox -->
+    <input type="checkbox" id="subscribe" />
+    <label for="subscribe">Subscribe to newsletter</label>
+
+    <div id="result-box"></div>
+
+    <a href="#" data-role="button" data-theme="b" id="submit-btn" style="margin-top:10px;">📨 Send Message</a>
+  </div>
+
+  <div data-role="footer" data-position="fixed" data-theme="b">
+    <div data-role="navbar">
+      <ul>
+        <li><a href="#home" data-icon="home">Home</a></li>
+        <li><a href="#profile" data-icon="user">Profile</a></li>
+        <li><a href="#gallery" data-icon="grid">Gallery</a></li>
+        <li><a href="#contact" data-icon="mail" class="ui-btn-active">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== PANEL (Side Menu) ==================== -->
+<div data-role="panel" id="menu" data-position="right" data-display="overlay">
+  <h3>☰ Menu</h3>
+  <ul data-role="listview">
+    <li><a href="#home" data-panel="close">🏠 Home</a></li>
+    <li><a href="#profile" data-panel="close">👤 Profile</a></li>
+    <li><a href="#gallery" data-panel="close">🖼️ Gallery</a></li>
+    <li><a href="#contact" data-panel="close">✉️ Contact</a></li>
+  </ul>
+</div>
+
+<!-- ==================== JQUERY LOGIC ==================== -->
+<script>
+  $(document).ready(function () {
+
+    // Handle form submission
+    $("#submit-btn").on("click", function () {
+      var name    = $("#name").val().trim();
+      var email   = $("#email").val().trim();
+      var message = $("#message").val().trim();
+      var rating  = $("#rating").val();
+
+      if (name === "" || email === "" || message === "") {
+        $("#result-box")
+          .css("border-color", "#e74c3c")
+          .css("background", "#fff0f0")
+          .html("⚠️ Please fill in all fields.")
+          .show();
+        return;
+      }
+
+      $("#result-box")
+        .css("border-color", "#2ecc71")
+        .css("background", "#f0fff4")
+        .html(
+          "✅ <strong>Message Sent!</strong><br>" +
+          "Name: " + name + "<br>" +
+          "Email: " + email + "<br>" +
+          "Rating: " + rating + " ⭐"
+        )
+        .show();
+
+      // Clear fields
+      $("#name").val("").trigger("change");
+      $("#email").val("").trigger("change");
+      $("#message").val("").trigger("change");
+    });
+
+  });
+</script>
+
+</body>
+</html>
